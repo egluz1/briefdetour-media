@@ -20,6 +20,7 @@
     const z = tNow < 2.4 ? 0.5 + 0.5 * (1 - Math.pow(1 - tNow / 2.4, 3)) : 1;
     const aim = tg0.clone(); aim.y += AIMY;
     cam.position.copy(aim).addScaledVector(v, D * z); cam.lookAt(aim); ctl.target.copy(aim);
+    if (window.__NOVO !== false && cam.view && cam.view.enabled) { cam.clearViewOffset(); }
     orig(sc, c);
   };
   document.querySelector('.fig-head') && (document.querySelector('.fig-head').style.display = 'none');

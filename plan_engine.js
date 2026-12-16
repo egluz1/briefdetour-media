@@ -7,7 +7,21 @@
         tThree = at('three'), tFour = at('four', tThree), tCyl = at('four', tFour + 1),
         tAnd = at('and', tCyl + 2), tFollow = at('follow');
   const S = window.__sheet, st = S.state, ph = S.mech.phases;
-  const ctl = S.kit.controls; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.55;
+  const ctl = S.kit.controls; ctl.autoRotate = false; ctl.enableDamping = false;
+  const cam = S.kit.camera, R = S.kit.renderer, T3 = cam.position.constructor;
+  const CAMK = window.__CAMK || 1.0, AIMY = window.__AIMY || 0.0, ORB = window.__ORB || 0.010;
+  const tg0 = ctl.target.clone(), dir0 = cam.position.clone().sub(tg0).normalize();
+  const D = cam.position.distanceTo(tg0) / 1.6 * CAMK;
+  let tNow = 0; const v = new T3();
+  const orig = R.render.bind(R);
+  R.render = (sc, c) => {
+    const a = ORB * tNow * 6.283 / 6.283 * 1.0, ca = Math.cos(a), sa = Math.sin(a);
+    v.set(dir0.x * ca - dir0.z * sa, dir0.y, dir0.x * sa + dir0.z * ca);
+    const z = tNow < 2.4 ? 0.5 + 0.5 * (1 - Math.pow(1 - tNow / 2.4, 3)) : 1;
+    const aim = tg0.clone(); aim.y += AIMY;
+    cam.position.copy(aim).addScaledVector(v, D * z); cam.lookAt(aim); ctl.target.copy(aim);
+    orig(sc, c);
+  };
   document.querySelector('.fig-head') && (document.querySelector('.fig-head').style.display = 'none');
   const css = document.createElement('style');
   css.textContent = `
@@ -41,6 +55,7 @@
   let thHere = null, th0 = 0, mode = '';
   st.input = 0.42; // ~3000 rpm for the hook
   window.__plan = (t) => {
+    tNow = t;
     // ---- motion ----
     if (t < tHere) { st.slow = 12; st.playing = true; }
     else if (t < tOne) {

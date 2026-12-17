@@ -1,0 +1,143 @@
+{
+ "video": "start_silent.mp4",
+ "narr": "start.mp3",
+ "words": "start.words.json",
+ "music": "music.mp3",
+ "out": "start_final.mp4",
+ "sp": 1.08,
+ "tail": 0.8,
+ "fonts": "fonts",
+ "hook": [
+  "WHAT HAPPENS WHEN",
+  "YOU TURN THE KEY?"
+ ],
+ "fix": {
+  "-way": "-way"
+ },
+ "labels": [
+  [
+   2.72,
+   4.56,
+   "STARTER MOTOR",
+   "blue"
+  ],
+  [
+   4.56,
+   9.69,
+   "MAGNET PUSHES THE GEAR IN",
+   "red"
+  ],
+  [
+   9.69,
+   13.15,
+   "MOTOR CRANKS THE ENGINE",
+   "blue"
+  ],
+  [
+   13.24,
+   14.35,
+   "IT FIRES",
+   "ochre"
+  ],
+  [
+   14.41,
+   19.07,
+   "ONE-WAY CLUTCH LETS GO",
+   "ink"
+  ],
+  [
+   19.15,
+   22.78,
+   "GEAR PULLS BACK",
+   "ochre"
+  ],
+  [
+   22.8,
+   26.17,
+   "FOLLOW FOR MORE",
+   "red"
+  ]
+ ],
+ "sfx": [
+  {
+   "type": "click",
+   "t": 1.74,
+   "dur": 0.15,
+   "gain": 1.2
+  },
+  {
+   "type": "clack",
+   "t": 5.17,
+   "dur": 0.3,
+   "gain": 1.2
+  },
+  {
+   "type": "whir",
+   "t": 9.71,
+   "dur": 3.93,
+   "gain": 0.8,
+   "f0": 220,
+   "f1": 520
+  },
+  {
+   "type": "thump",
+   "t": 13.24,
+   "dur": 0.4,
+   "gain": 1.2
+  },
+  {
+   "type": "rumble",
+   "t": 13.24,
+   "dur": 12.930000000000001,
+   "gain": 0.9
+  },
+  {
+   "type": "clack",
+   "t": 19.61,
+   "dur": 0.25,
+   "gain": 0.9
+  },
+  {
+   "type": "whoosh",
+   "t": 2.1700000000000004,
+   "dur": 0.6,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 4.01,
+   "dur": 0.6,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 5.390000000000001,
+   "dur": 0.6,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 9.26,
+   "dur": 0.6,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 13.76,
+   "dur": 0.6,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 18.299999999999997,
+   "dur": 0.6,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "t": 22.25,
+   "dur": 0.6,
+   "gain": 0.45
+  }
+ ]
+}
